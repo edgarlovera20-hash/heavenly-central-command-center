@@ -1,0 +1,1306 @@
+From 02afd3ee8432dd8af44671b60172865f61a22fb7 Mon Sep 17 00:00:00 2001
+From: HD Central <edgarlovera20@gmail.com>
+Date: Sun, 14 Jun 2026 00:53:56 +0000
+Subject: [PATCH 1/2] feat: unify design system to HD primary blue (#0066FF),
+ enhance executive dashboard
+
+- Replace all cyan (#00B4D8, #0E7490) with primary blue (#0066FF, #0052CC) across 36 source files
+- Update globals.css: rename --color-cyan/--color-cyan-dim to --color-secondary/--color-accent
+- Rewrite dashboard page with ecosystem platform grid, AI agent status panel, KPI cards with trend icons, quick access module, and system status footer
+- Sidebar logo now uses primary blue instead of cyan
+
+https://claude.ai/code/session_01C3usU3RSViKGSEVpvKhqpQ
+---
+ apps/web/src/app/(auth)/login/page.tsx        |   8 +-
+ apps/web/src/app/(dashboard)/actions/page.tsx |   8 +-
+ apps/web/src/app/(dashboard)/agents/page.tsx  |   2 +-
+ .../src/app/(dashboard)/ai-gateway/page.tsx   |   2 +-
+ apps/web/src/app/(dashboard)/apps/page.tsx    |   8 +-
+ .../src/app/(dashboard)/architecture/page.tsx |   4 +-
+ apps/web/src/app/(dashboard)/audit/page.tsx   |   2 +-
+ apps/web/src/app/(dashboard)/backups/page.tsx |   2 +-
+ apps/web/src/app/(dashboard)/code/page.tsx    |  10 +-
+ .../src/app/(dashboard)/crm-whatsapp/page.tsx |   4 +-
+ .../src/app/(dashboard)/dashboard/page.tsx    | 308 ++++++++++++------
+ .../src/app/(dashboard)/data-quality/page.tsx |   2 +-
+ apps/web/src/app/(dashboard)/drive/page.tsx   |   2 +-
+ apps/web/src/app/(dashboard)/email/page.tsx   |   4 +-
+ .../src/app/(dashboard)/extensions/page.tsx   |   6 +-
+ apps/web/src/app/(dashboard)/github/page.tsx  |   2 +-
+ apps/web/src/app/(dashboard)/google/page.tsx  |   4 +-
+ .../app/(dashboard)/import-export/page.tsx    |  18 +-
+ apps/web/src/app/(dashboard)/kpis/page.tsx    |   4 +-
+ apps/web/src/app/(dashboard)/layout.tsx       |   2 +-
+ apps/web/src/app/(dashboard)/logs/page.tsx    |   2 +-
+ apps/web/src/app/(dashboard)/memory/page.tsx  |   2 +-
+ .../src/app/(dashboard)/microsoft/page.tsx    |   4 +-
+ .../app/(dashboard)/notifications/page.tsx    |   2 +-
+ apps/web/src/app/(dashboard)/payroll/page.tsx |   4 +-
+ apps/web/src/app/(dashboard)/roles/page.tsx   |   6 +-
+ .../web/src/app/(dashboard)/settings/page.tsx |   2 +-
+ apps/web/src/app/(dashboard)/skills/page.tsx  |   4 +-
+ apps/web/src/app/(dashboard)/users/page.tsx   |   4 +-
+ apps/web/src/app/(dashboard)/ux-ui/page.tsx   |   8 +-
+ apps/web/src/app/(dashboard)/vault/page.tsx   |   2 +-
+ .../web/src/app/(dashboard)/whatsapp/page.tsx |   6 +-
+ apps/web/src/app/globals.css                  |   4 +-
+ apps/web/src/components/Header.tsx            |   6 +-
+ apps/web/src/components/Sidebar.tsx           |   6 +-
+ apps/web/src/components/StatusBadge.tsx       |   2 +-
+ 36 files changed, 291 insertions(+), 175 deletions(-)
+
+diff --git a/apps/web/src/app/(auth)/login/page.tsx b/apps/web/src/app/(auth)/login/page.tsx
+index e9a15b0..d1f80a3 100644
+--- a/apps/web/src/app/(auth)/login/page.tsx
++++ b/apps/web/src/app/(auth)/login/page.tsx
+@@ -43,7 +43,7 @@ export default function LoginPage() {
+       <div className="w-full max-w-sm">
+         {/* Logo */}
+         <div className="text-center mb-8">
+-          <div className="w-14 h-14 rounded-2xl bg-[#00B4D8] flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#00B4D8]/20">
++          <div className="w-14 h-14 rounded-2xl bg-[#0066FF] flex items-center justify-center mx-auto mb-4 shadow-lg shadow-[#0066FF]/20">
+             <Zap className="w-7 h-7 text-white" />
+           </div>
+           <h1 className="text-2xl font-bold text-[#F9FAFB]" style={{ fontFamily: "Poppins, sans-serif" }}>
+@@ -66,7 +66,7 @@ export default function LoginPage() {
+                   value={email}
+                   onChange={(e) => setEmail(e.target.value)}
+                   required
+-                  className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#00B4D8] transition-colors"
++                  className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#0066FF] transition-colors"
+                   placeholder="correo@empresa.com"
+                 />
+               </div>
+@@ -80,7 +80,7 @@ export default function LoginPage() {
+                   value={password}
+                   onChange={(e) => setPassword(e.target.value)}
+                   required
+-                  className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#00B4D8] transition-colors"
++                  className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#0066FF] transition-colors"
+                   placeholder="••••••••"
+                 />
+                 <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#9CA3AF]">
+@@ -96,7 +96,7 @@ export default function LoginPage() {
+             <button
+               type="submit"
+               disabled={loading}
+-              className="w-full bg-[#00B4D8] hover:bg-[#0E7490] text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
++              className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold py-2.5 rounded-lg text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+             >
+               {loading ? "Verificando..." : "Ingresar"}
+             </button>
+diff --git a/apps/web/src/app/(dashboard)/actions/page.tsx b/apps/web/src/app/(dashboard)/actions/page.tsx
+index d8ce4a1..af826ec 100644
+--- a/apps/web/src/app/(dashboard)/actions/page.tsx
++++ b/apps/web/src/app/(dashboard)/actions/page.tsx
+@@ -34,13 +34,13 @@ export default function ActionsPage() {
+     <div className="space-y-6">
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+         <div className="flex items-center gap-3">
+-          <div className="w-9 h-9 rounded-lg bg-[#00B4D8]/10 flex items-center justify-center"><Terminal className="w-4 h-4 text-[#00B4D8]" /></div>
++          <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 flex items-center justify-center"><Terminal className="w-4 h-4 text-[#0066FF]" /></div>
+           <div><h2 className="text-[#F9FAFB] font-semibold text-sm">Command Actions</h2><p className="text-[#9CA3AF] text-xs">Acciones rápidas del ecosistema — busca y ejecuta comandos</p></div>
+         </div>
+       </div>
+       <div className="relative">
+         <Search className="w-3.5 h-3.5 text-[#6B7280] absolute left-3 top-1/2 -translate-y-1/2" />
+-        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar acción..." className="w-full bg-[#0E1525] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#00B4D8]" />
++        <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar acción..." className="w-full bg-[#0E1525] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-[#0066FF]" />
+       </div>
+       {cats.map(cat=>{
+         const items = filtered.filter(a=>a.category===cat);
+@@ -50,8 +50,8 @@ export default function ActionsPage() {
+             <p className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-2">{cat}</p>
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+               {items.map(a=>(
+-                <button key={a.cmd} className="bg-[#0E1525] border border-[#1F2937] rounded-lg px-4 py-2.5 text-left hover:border-[#00B4D8]/40 hover:bg-[#111827] transition-all group">
+-                  <p className="text-[#E5E7EB] text-xs font-medium group-hover:text-[#00B4D8] transition-colors">{a.label}</p>
++                <button key={a.cmd} className="bg-[#0E1525] border border-[#1F2937] rounded-lg px-4 py-2.5 text-left hover:border-[#0066FF]/40 hover:bg-[#111827] transition-all group">
++                  <p className="text-[#E5E7EB] text-xs font-medium group-hover:text-[#0066FF] transition-colors">{a.label}</p>
+                   <p className="text-[#374151] text-xs font-mono mt-0.5">{a.cmd}</p>
+                 </button>
+               ))}
+diff --git a/apps/web/src/app/(dashboard)/agents/page.tsx b/apps/web/src/app/(dashboard)/agents/page.tsx
+index 84b8a3d..c9ccb65 100644
+--- a/apps/web/src/app/(dashboard)/agents/page.tsx
++++ b/apps/web/src/app/(dashboard)/agents/page.tsx
+@@ -20,7 +20,7 @@ const PLATFORM_COLOR: Record<string, string> = {
+   "HD-BRAIN": "#10B981",
+   "HD-OPERATIONS": "#F59E0B",
+   "HD-ADMIN": "#EF4444",
+-  "HD-CENTRAL": "#00B4D8",
++  "HD-CENTRAL": "#0066FF",
+ };
+ 
+ export default function AgentsPage() {
+diff --git a/apps/web/src/app/(dashboard)/ai-gateway/page.tsx b/apps/web/src/app/(dashboard)/ai-gateway/page.tsx
+index d37ba76..7626d2f 100644
+--- a/apps/web/src/app/(dashboard)/ai-gateway/page.tsx
++++ b/apps/web/src/app/(dashboard)/ai-gateway/page.tsx
+@@ -55,7 +55,7 @@ export default function AiGatewayPage() {
+       <div className="grid grid-cols-3 gap-4">
+         {[
+           { label: "Proveedores Activos", value: providers.filter(p => p.status === "connected").length, color: "#10B981" },
+-          { label: "Total Tokens Usados", value: providers.reduce((s, p) => s + p.tokensUsed, 0).toLocaleString(), color: "#00B4D8" },
++          { label: "Total Tokens Usados", value: providers.reduce((s, p) => s + p.tokensUsed, 0).toLocaleString(), color: "#0066FF" },
+           { label: "Proveedores Configurados", value: providers.length, color: "#9CA3AF" },
+         ].map((stat) => (
+           <div key={stat.label} className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4">
+diff --git a/apps/web/src/app/(dashboard)/apps/page.tsx b/apps/web/src/app/(dashboard)/apps/page.tsx
+index d1e0663..123cd6c 100644
+--- a/apps/web/src/app/(dashboard)/apps/page.tsx
++++ b/apps/web/src/app/(dashboard)/apps/page.tsx
+@@ -53,7 +53,7 @@ export default function AppsPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Registrar App
+           </button>
+@@ -90,8 +90,8 @@ export default function AppsPage() {
+               className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5 hover:border-[#374151] transition-colors"
+             >
+               <div className="flex items-start justify-between mb-3">
+-                <div className="w-9 h-9 rounded-lg bg-[#00B4D8]/10 flex items-center justify-center">
+-                  <AppWindow className="w-4.5 h-4.5 text-[#00B4D8]" />
++                <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 flex items-center justify-center">
++                  <AppWindow className="w-4.5 h-4.5 text-[#0066FF]" />
+                 </div>
+                 <StatusBadge label={app.status} variant={statusVariant(app.status)} />
+               </div>
+@@ -102,7 +102,7 @@ export default function AppsPage() {
+                   href={app.url}
+                   target="_blank"
+                   rel="noopener noreferrer"
+-                  className="inline-flex items-center gap-1 text-[#00B4D8] text-xs hover:underline"
++                  className="inline-flex items-center gap-1 text-[#0066FF] text-xs hover:underline"
+                 >
+                   <ExternalLink className="w-3 h-3" />
+                   {app.url}
+diff --git a/apps/web/src/app/(dashboard)/architecture/page.tsx b/apps/web/src/app/(dashboard)/architecture/page.tsx
+index ce5bcfb..3292434 100644
+--- a/apps/web/src/app/(dashboard)/architecture/page.tsx
++++ b/apps/web/src/app/(dashboard)/architecture/page.tsx
+@@ -5,7 +5,7 @@ export default function ArchitecturePage() {
+     <div className="space-y-6">
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+         <div className="flex items-center gap-3">
+-          <div className="w-9 h-9 rounded-lg bg-[#00B4D8]/10 flex items-center justify-center"><Map className="w-4 h-4 text-[#00B4D8]" /></div>
++          <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 flex items-center justify-center"><Map className="w-4 h-4 text-[#0066FF]" /></div>
+           <div><h2 className="text-[#F9FAFB] font-semibold text-sm">Live Architecture Map</h2><p className="text-[#9CA3AF] text-xs">Mapa en vivo del ecosistema Heavenly Dreams</p></div>
+         </div>
+       </div>
+@@ -59,7 +59,7 @@ export default function ArchitecturePage() {
+             <div key={event} className="flex items-center gap-2 text-[#9CA3AF]">
+               <span className="text-[#0066FF] w-28">{from}</span>
+               <span className="text-[#374151]">→</span>
+-              <span className="text-[#00B4D8] flex-1">{event}</span>
++              <span className="text-[#0066FF] flex-1">{event}</span>
+               <span className="text-[#374151]">→</span>
+               <span className="text-[#10B981]">{to}</span>
+             </div>
+diff --git a/apps/web/src/app/(dashboard)/audit/page.tsx b/apps/web/src/app/(dashboard)/audit/page.tsx
+index 28c9a3a..9e07d78 100644
+--- a/apps/web/src/app/(dashboard)/audit/page.tsx
++++ b/apps/web/src/app/(dashboard)/audit/page.tsx
+@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
+ import { ClipboardList } from "lucide-react";
+ import { apiFetch } from "@/lib/api";
+ interface AuditEntry { id:string; actorType:string; action:string; resourceType:string; module:string|null; riskLevel:string; createdAt:string; userId:string|null; }
+-const RISK_COLORS: Record<string,string> = { info:"bg-[#00B4D8]/20 text-[#00B4D8]", warning:"bg-[#F59E0B]/20 text-[#F59E0B]", critical:"bg-[#EF4444]/20 text-[#EF4444]", security:"bg-[#A78BFA]/20 text-[#A78BFA]" };
++const RISK_COLORS: Record<string,string> = { info:"bg-[#0066FF]/20 text-[#0066FF]", warning:"bg-[#F59E0B]/20 text-[#F59E0B]", critical:"bg-[#EF4444]/20 text-[#EF4444]", security:"bg-[#A78BFA]/20 text-[#A78BFA]" };
+ export default function AuditPage() {
+   const [logs, setLogs] = useState<AuditEntry[]>([]);
+   const [loading, setLoading] = useState(true);
+diff --git a/apps/web/src/app/(dashboard)/backups/page.tsx b/apps/web/src/app/(dashboard)/backups/page.tsx
+index 57b6626..2bab83c 100644
+--- a/apps/web/src/app/(dashboard)/backups/page.tsx
++++ b/apps/web/src/app/(dashboard)/backups/page.tsx
+@@ -15,7 +15,7 @@ export default function BackupsPage() {
+         </div>
+       </div>
+       <div className="flex gap-2">
+-        <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"><Plus className="w-3.5 h-3.5" />Crear Backup</button>
++        <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"><Plus className="w-3.5 h-3.5" />Crear Backup</button>
+         <button className="flex items-center gap-1.5 bg-[#0E1525] border border-[#1F2937] text-[#9CA3AF] hover:text-[#E5E7EB] px-3 py-1.5 rounded-lg text-xs transition-colors"><RotateCcw className="w-3.5 h-3.5" />Restaurar (requiere aprobación)</button>
+       </div>
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl overflow-hidden">
+diff --git a/apps/web/src/app/(dashboard)/code/page.tsx b/apps/web/src/app/(dashboard)/code/page.tsx
+index da006a5..121e932 100644
+--- a/apps/web/src/app/(dashboard)/code/page.tsx
++++ b/apps/web/src/app/(dashboard)/code/page.tsx
+@@ -4,18 +4,18 @@ const ECOSYSTEM = [
+   { name:"HD-CORE", role:"Source of truth — types, RBAC, events", port:null, color:"#F59E0B" },
+   { name:"HD-CRM", role:"Client management", port:3002, color:"#10B981" },
+   { name:"HD-RH", role:"Recruitment & HR", port:null, color:"#A78BFA" },
+-  { name:"HD-BRAIN", role:"KPIs & risk intelligence", port:3003, color:"#00B4D8" },
++  { name:"HD-BRAIN", role:"KPIs & risk intelligence", port:3003, color:"#0066FF" },
+   { name:"HD-OPERATIONS", role:"Daily operations", port:3005, color:"#F59E0B" },
+   { name:"HD-ADMIN", role:"Users, roles, finance", port:3001, color:"#0066FF" },
+   { name:"HD-WEB", role:"Public website", port:3000, color:"#10B981" },
+-  { name:"HD-CENTRAL", role:"This app — Command Center", port:4000, color:"#00B4D8" },
++  { name:"HD-CENTRAL", role:"This app — Command Center", port:4000, color:"#0066FF" },
+ ];
+ export default function CodePage() {
+   return (
+     <div className="space-y-6">
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+         <div className="flex items-center gap-3">
+-          <div className="w-9 h-9 rounded-lg bg-[#00B4D8]/10 flex items-center justify-center"><Code2 className="w-4 h-4 text-[#00B4D8]" /></div>
++          <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 flex items-center justify-center"><Code2 className="w-4 h-4 text-[#0066FF]" /></div>
+           <div><h2 className="text-[#F9FAFB] font-semibold text-sm">Ecosystem Code Viewer</h2><p className="text-[#9CA3AF] text-xs">Vista del ecosistema completo — 8 repositorios, branch activo y estado de CI</p></div>
+         </div>
+       </div>
+@@ -30,8 +30,8 @@ export default function CodePage() {
+         ))}
+       </div>
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4">
+-        <div className="flex items-center gap-2 mb-3"><Code2 className="w-3.5 h-3.5 text-[#00B4D8]" /><span className="text-[#F9FAFB] text-xs font-semibold">Branch activo en todos los repos</span></div>
+-        <code className="text-[#00B4D8] text-xs font-mono bg-[#111827] px-3 py-1.5 rounded-lg block">claude/laughing-hawking-pau9wz</code>
++        <div className="flex items-center gap-2 mb-3"><Code2 className="w-3.5 h-3.5 text-[#0066FF]" /><span className="text-[#F9FAFB] text-xs font-semibold">Branch activo en todos los repos</span></div>
++        <code className="text-[#0066FF] text-xs font-mono bg-[#111827] px-3 py-1.5 rounded-lg block">claude/laughing-hawking-pau9wz</code>
+         <p className="text-[#6B7280] text-xs mt-2">Conecta GitHub App para ver diff, commits y CI status en tiempo real.</p>
+       </div>
+     </div>
+diff --git a/apps/web/src/app/(dashboard)/crm-whatsapp/page.tsx b/apps/web/src/app/(dashboard)/crm-whatsapp/page.tsx
+index 00043c2..c1ed638 100644
+--- a/apps/web/src/app/(dashboard)/crm-whatsapp/page.tsx
++++ b/apps/web/src/app/(dashboard)/crm-whatsapp/page.tsx
+@@ -31,7 +31,7 @@ export default function CrmWhatsAppPage() {
+             </p>
+             <a
+               href="/whatsapp"
+-              className="inline-flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
++              className="inline-flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors"
+             >
+               Configurar WhatsApp
+             </a>
+@@ -47,7 +47,7 @@ export default function CrmWhatsAppPage() {
+             onClick={() => setActiveStatus(tab)}
+             className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+               activeStatus === tab
+-                ? "bg-[#00B4D8]/10 text-[#00B4D8] border border-[#00B4D8]/30"
++                ? "bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/30"
+                 : "text-[#9CA3AF] hover:text-[#E5E7EB] hover:bg-[#111827]"
+             }`}
+           >
+diff --git a/apps/web/src/app/(dashboard)/dashboard/page.tsx b/apps/web/src/app/(dashboard)/dashboard/page.tsx
+index 7197079..5078c84 100644
+--- a/apps/web/src/app/(dashboard)/dashboard/page.tsx
++++ b/apps/web/src/app/(dashboard)/dashboard/page.tsx
+@@ -1,139 +1,255 @@
+ "use client";
+ import { useEffect, useState } from "react";
+-import { Users, Key, Plug, ShieldCheck, Bot, Database, AlertTriangle, Activity } from "lucide-react";
++import {
++  Users, Key, Plug, ShieldCheck, Bot, Database, AlertTriangle,
++  Activity, TrendingUp, TrendingDown, Minus, Zap, Brain, BarChart3,
++  ClipboardList, Briefcase, MessageSquare, RefreshCw, ExternalLink,
++  Circle,
++} from "lucide-react";
+ import { apiFetch } from "@/lib/api";
++import Link from "next/link";
+ 
+ interface KpiItem {
+   id: string;
+   displayName: string;
+   value: number;
+   unit: string;
+-  trend: string;
++  trend: "up" | "down" | "stable";
++  trendValue?: number;
++  platform: string;
+ }
+ 
+-const MODULE_STATUS = [
+-  { name: "Google Workspace", status: "not_configured", description: "Conecta tu cuenta Google" },
+-  { name: "Microsoft 365", status: "not_configured", description: "Conecta tu cuenta Microsoft" },
+-  { name: "WhatsApp Hub", status: "not_configured", description: "Configura WhatsApp Cloud API" },
+-  { name: "Email Intelligence", status: "not_configured", description: "Conecta una cuenta de correo" },
+-  { name: "Drive & Files", status: "not_configured", description: "Conecta Google Drive o OneDrive" },
+-  { name: "GitHub Manager", status: "not_configured", description: "Conecta tu GitHub App" },
++const PLATFORMS = [
++  { id: "HD-CRM",        label: "CRM",        desc: "Clientes & Ventas",       color: "#0066FF", href: "https://crm.heavenlydreams.com.mx",        status: "operational" },
++  { id: "HD-RH",         label: "RRHH",        desc: "Talento & Reclutamiento", color: "#7C3AED", href: "https://rh.heavenlydreams.com.mx",          status: "operational" },
++  { id: "HD-BRAIN",      label: "BRAIN",       desc: "IA & KPIs",               color: "#10B981", href: "https://brain.heavenlydreams.com.mx",       status: "operational" },
++  { id: "HD-OPERATIONS", label: "OPS",         desc: "Tareas & Proyectos",      color: "#F59E0B", href: "https://ops.heavenlydreams.com.mx",         status: "operational" },
++  { id: "HD-ADMIN",      label: "ADMIN",       desc: "Usuarios & Auditoría",    color: "#EF4444", href: "https://admin.heavenlydreams.com.mx",       status: "operational" },
++  { id: "HD-CORE",       label: "CORE",        desc: "RBAC & Contratos",        color: "#9CA3AF", href: "#",                                          status: "internal"    },
++  { id: "HD-WEB",        label: "WEB",         desc: "Portal Público",          color: "#F472B6", href: "https://heavenlydreams.com.mx",             status: "operational" },
+ ];
+ 
++const AGENTS = [
++  { id: "CRM_AGENT",        label: "CRM Agent",       platform: "HD-CRM",        color: "#0066FF", icon: MessageSquare },
++  { id: "RH_AGENT",         label: "RH Agent",        platform: "HD-RH",         color: "#7C3AED", icon: Briefcase     },
++  { id: "BRAIN_AGENT",      label: "Brain Agent",     platform: "HD-BRAIN",      color: "#10B981", icon: Brain         },
++  { id: "SUPERVISOR_AGENT", label: "Ops Agent",       platform: "HD-OPERATIONS", color: "#F59E0B", icon: ClipboardList  },
++  { id: "FINANCE_AGENT",    label: "Finance Agent",   platform: "HD-ADMIN",      color: "#EF4444", icon: BarChart3      },
++];
++
++const QUICK_ACCESS = [
++  { href: "/users",       icon: Users,         label: "Usuarios",     color: "#0066FF" },
++  { href: "/vault",       icon: Key,           label: "Vault",        color: "#0066FF" },
++  { href: "/agents",      icon: Bot,           label: "Agentes IA",   color: "#7C3AED" },
++  { href: "/integrations",icon: Plug,          label: "Integraciones",color: "#10B981" },
++  { href: "/import-export",icon: Database,     label: "Import/Export",color: "#F59E0B" },
++  { href: "/audit",       icon: ShieldCheck,   label: "Auditoría",    color: "#EF4444" },
++  { href: "/errors",      icon: AlertTriangle, label: "Errores",      color: "#F59E0B" },
++  { href: "/kpis",        icon: Activity,      label: "KPIs",         color: "#10B981" },
++];
++
++function StatusDot({ status }: { status: string }) {
++  const color =
++    status === "operational" ? "#10B981" :
++    status === "internal"    ? "#6B7280" :
++    status === "degraded"    ? "#F59E0B" : "#EF4444";
++  return <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: color }} />;
++}
++
++function TrendIcon({ trend }: { trend: "up" | "down" | "stable" }) {
++  if (trend === "up")   return <TrendingUp className="w-3.5 h-3.5 text-[#10B981]" />;
++  if (trend === "down") return <TrendingDown className="w-3.5 h-3.5 text-[#EF4444]" />;
++  return <Minus className="w-3.5 h-3.5 text-[#9CA3AF]" />;
++}
++
+ export default function DashboardPage() {
+   const [kpis, setKpis] = useState<KpiItem[]>([]);
+   const [loading, setLoading] = useState(true);
++  const [lastRefresh, setLastRefresh] = useState(new Date());
+ 
+-  useEffect(() => {
++  function load() {
++    setLoading(true);
+     apiFetch<{ kpis: KpiItem[] }>("/kpis")
+       .then((data) => setKpis(data.kpis))
+       .catch(() => {})
+-      .finally(() => setLoading(false));
+-  }, []);
++      .finally(() => {
++        setLoading(false);
++        setLastRefresh(new Date());
++      });
++  }
++
++  useEffect(() => { load(); }, []);
+ 
+   return (
+     <div className="space-y-6">
+-      {/* KPI Cards */}
+-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+-        {loading
+-          ? Array.from({ length: 4 }).map((_, i) => (
+-              <div key={i} className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4 animate-pulse">
+-                <div className="h-4 w-24 bg-[#1F2937] rounded mb-3" />
+-                <div className="h-8 w-16 bg-[#1F2937] rounded" />
+-              </div>
+-            ))
+-          : kpis.map((kpi) => (
+-              <div
+-                key={kpi.id}
+-                className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4 hover:border-[#00B4D8]/30 transition-colors"
+-              >
+-                <p className="text-[#9CA3AF] text-xs mb-2">{kpi.displayName}</p>
+-                <p className="text-[#F9FAFB] text-2xl font-bold">{kpi.value}</p>
+-                <p className="text-[#6B7280] text-xs mt-1">{kpi.unit}</p>
+-              </div>
+-            ))}
++      {/* Header bar */}
++      <div className="flex items-center justify-between">
++        <div>
++          <p className="text-[#9CA3AF] text-xs mt-0.5">
++            Última actualización: {lastRefresh.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}
++          </p>
++        </div>
++        <button
++          onClick={load}
++          className="p-2 bg-[#111827] border border-[#1F2937] rounded-lg text-[#9CA3AF] hover:text-[#E5E7EB] hover:border-[#374151] transition-all"
++          title="Refrescar"
++        >
++          <RefreshCw className="w-3.5 h-3.5" />
++        </button>
+       </div>
+ 
+-      {/* Quick Access */}
++      {/* Ecosystem Platform Grid */}
+       <div>
+-        <h2
+-          className="text-[#F9FAFB] font-semibold text-sm mb-3"
+-          style={{ fontFamily: "Poppins, sans-serif" }}
+-        >
+-          Acceso Rápido
+-        </h2>
+-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+-          {[
+-            { href: "/users", icon: Users, label: "Usuarios", color: "#0066FF" },
+-            { href: "/vault", icon: Key, label: "Vault", color: "#00B4D8" },
+-            { href: "/agents", icon: Bot, label: "Agentes IA", color: "#7C3AED" },
+-            { href: "/integrations", icon: Plug, label: "Integraciones", color: "#10B981" },
+-            { href: "/import-export", icon: Database, label: "Import/Export", color: "#F59E0B" },
+-            { href: "/audit", icon: ShieldCheck, label: "Auditoría", color: "#EF4444" },
+-            { href: "/errors", icon: AlertTriangle, label: "Errores", color: "#F59E0B" },
+-            { href: "/kpis", icon: Activity, label: "KPIs", color: "#10B981" },
+-          ].map((item) => (
++        <p className="text-[#6B7280] text-[10px] font-semibold uppercase tracking-widest mb-3">
++          Estado del Ecosistema
++        </p>
++        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
++          {PLATFORMS.map((p) => (
+             <a
+-              key={item.href}
+-              href={item.href}
+-              className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4 hover:border-[#374151] hover:bg-[#111827] transition-all group"
++              key={p.id}
++              href={p.href}
++              target={p.href !== "#" ? "_blank" : undefined}
++              rel="noreferrer"
++              className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-3 hover:border-[#374151] hover:bg-[#111827] transition-all group flex flex-col items-center text-center gap-1.5"
+             >
+-              <div
+-                className="w-8 h-8 rounded-lg flex items-center justify-center mb-3"
+-                style={{ backgroundColor: `${item.color}15` }}
+-              >
+-                <item.icon className="w-4 h-4" style={{ color: item.color }} />
++              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${p.color}15` }}>
++                <Zap className="w-4 h-4" style={{ color: p.color }} />
++              </div>
++              <span className="text-[#F9FAFB] text-[10px] font-bold font-mono" style={{ color: p.color }}>
++                {p.id}
++              </span>
++              <span className="text-[#6B7280] text-[9px] leading-tight">{p.desc}</span>
++              <div className="flex items-center gap-1">
++                <StatusDot status={p.status} />
++                <span className="text-[9px] text-[#6B7280]">
++                  {p.status === "operational" ? "Activo" : p.status === "internal" ? "Interno" : "Degradado"}
++                </span>
+               </div>
+-              <p className="text-[#E5E7EB] text-xs font-medium">{item.label}</p>
+             </a>
+           ))}
+         </div>
+       </div>
+ 
+-      {/* Module Status */}
++      {/* KPI Cards */}
+       <div>
+-        <h2
+-          className="text-[#F9FAFB] font-semibold text-sm mb-3"
+-          style={{ fontFamily: "Poppins, sans-serif" }}
+-        >
+-          Estado de Módulos
+-        </h2>
+-        <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl overflow-hidden">
+-          <table className="w-full text-sm">
+-            <thead>
+-              <tr className="border-b border-[#1F2937]">
+-                <th className="text-left px-4 py-3 text-[#6B7280] font-medium text-xs">Módulo</th>
+-                <th className="text-left px-4 py-3 text-[#6B7280] font-medium text-xs">Estado</th>
+-                <th className="text-left px-4 py-3 text-[#6B7280] font-medium text-xs">Descripción</th>
+-              </tr>
+-            </thead>
+-            <tbody>
+-              {MODULE_STATUS.map((mod) => (
+-                <tr
+-                  key={mod.name}
+-                  className="border-b border-[#1F2937] last:border-0 hover:bg-[#111827] transition-colors"
++        <p className="text-[#6B7280] text-[10px] font-semibold uppercase tracking-widest mb-3">
++          Indicadores Clave
++        </p>
++        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
++          {loading
++            ? Array.from({ length: 4 }).map((_, i) => (
++                <div key={i} className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4 animate-pulse">
++                  <div className="h-3 w-20 bg-[#1F2937] rounded mb-3" />
++                  <div className="h-8 w-14 bg-[#1F2937] rounded mb-2" />
++                  <div className="h-2.5 w-16 bg-[#1F2937] rounded" />
++                </div>
++              ))
++            : kpis.length > 0
++            ? kpis.slice(0, 8).map((kpi) => (
++                <div
++                  key={kpi.id}
++                  className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4 hover:border-[#0066FF]/30 transition-colors"
+                 >
+-                  <td className="px-4 py-3 text-[#E5E7EB] text-xs font-medium">{mod.name}</td>
+-                  <td className="px-4 py-3">
+-                    <span className="inline-flex items-center gap-1.5 text-xs text-[#F59E0B]">
+-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+-                      Pendiente
+-                    </span>
+-                  </td>
+-                  <td className="px-4 py-3 text-[#9CA3AF] text-xs">{mod.description}</td>
+-                </tr>
+-              ))}
+-            </tbody>
+-          </table>
++                  <div className="flex items-center justify-between mb-2">
++                    <p className="text-[#9CA3AF] text-xs truncate pr-2">{kpi.displayName}</p>
++                    <TrendIcon trend={kpi.trend} />
++                  </div>
++                  <p className="text-[#F9FAFB] text-2xl font-bold mb-1" style={{ fontFamily: "Poppins, sans-serif" }}>
++                    {kpi.value}
++                  </p>
++                  <p className="text-[#6B7280] text-xs">{kpi.unit}</p>
++                </div>
++              ))
++            : (
++              <div className="col-span-4 bg-[#0E1525] border border-[#1F2937] rounded-xl p-8 text-center">
++                <BarChart3 className="w-8 h-8 text-[#374151] mx-auto mb-2" />
++                <p className="text-[#6B7280] text-sm">Sin KPIs configurados</p>
++                <Link href="/kpis" className="text-[#0066FF] text-xs hover:underline mt-1 inline-block">
++                  Agregar indicadores →
++                </Link>
++              </div>
++            )}
++        </div>
++      </div>
++
++      {/* AI Agents + Quick Access */}
++      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
++        {/* AI Agents */}
++        <div>
++          <p className="text-[#6B7280] text-[10px] font-semibold uppercase tracking-widest mb-3">
++            Agentes de Inteligencia Artificial
++          </p>
++          <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl overflow-hidden">
++            {AGENTS.map((agent, i) => (
++              <div
++                key={agent.id}
++                className={`flex items-center gap-3 px-4 py-3 hover:bg-[#111827] transition-colors ${i < AGENTS.length - 1 ? "border-b border-[#1F2937]" : ""}`}
++              >
++                <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${agent.color}18` }}>
++                  <agent.icon className="w-4 h-4" style={{ color: agent.color }} />
++                </div>
++                <div className="flex-1 min-w-0">
++                  <p className="text-[#E5E7EB] text-xs font-medium">{agent.label}</p>
++                  <p className="text-[#6B7280] text-[10px]">{agent.platform}</p>
++                </div>
++                <div className="flex items-center gap-1.5">
++                  <Circle className="w-1.5 h-1.5 fill-[#10B981] text-[#10B981]" />
++                  <span className="text-[#10B981] text-[10px] font-medium">Activo</span>
++                </div>
++              </div>
++            ))}
++          </div>
++          <p className="text-[#4B5563] text-[10px] mt-2">
++            Los agentes operan en modo de solo lectura/recomendación. Acciones requieren aprobación humana.
++          </p>
++        </div>
++
++        {/* Quick Access */}
++        <div>
++          <p className="text-[#6B7280] text-[10px] font-semibold uppercase tracking-widest mb-3">
++            Acceso Rápido
++          </p>
++          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2">
++            {QUICK_ACCESS.map((item) => (
++              <Link
++                key={item.href}
++                href={item.href}
++                className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-3 hover:border-[#374151] hover:bg-[#111827] transition-all flex flex-col items-center text-center gap-2"
++              >
++                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${item.color}15` }}>
++                  <item.icon className="w-4 h-4" style={{ color: item.color }} />
++                </div>
++                <p className="text-[#E5E7EB] text-[10px] font-medium leading-tight">{item.label}</p>
++              </Link>
++            ))}
++          </div>
+         </div>
+       </div>
+ 
+-      {/* System Info */}
++      {/* System Status Footer */}
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4">
+-        <div className="flex items-center gap-2">
+-          <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+-          <span className="text-[#10B981] text-xs font-medium">HD Central API operativa</span>
+-          <span className="text-[#6B7280] text-xs ml-auto">central.heavenlydreams.com.mx</span>
++        <div className="flex flex-wrap items-center gap-4">
++          <div className="flex items-center gap-2">
++            <span className="w-2 h-2 rounded-full bg-[#10B981]" />
++            <span className="text-[#10B981] text-xs font-medium">API Operativa</span>
++          </div>
++          <div className="flex items-center gap-2">
++            <span className="w-2 h-2 rounded-full bg-[#10B981]" />
++            <span className="text-[#10B981] text-xs font-medium">Vault Seguro</span>
++          </div>
++          <div className="flex items-center gap-2">
++            <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
++            <span className="text-[#F59E0B] text-xs font-medium">Integraciones Pendientes</span>
++          </div>
++          <a
++            href="https://central.heavenlydreams.com.mx"
++            target="_blank"
++            rel="noreferrer"
++            className="ml-auto flex items-center gap-1 text-[#6B7280] text-xs hover:text-[#9CA3AF] transition-colors"
++          >
++            central.heavenlydreams.com.mx
++            <ExternalLink className="w-3 h-3" />
++          </a>
+         </div>
+       </div>
+     </div>
+diff --git a/apps/web/src/app/(dashboard)/data-quality/page.tsx b/apps/web/src/app/(dashboard)/data-quality/page.tsx
+index a4433d2..9d52e1f 100644
+--- a/apps/web/src/app/(dashboard)/data-quality/page.tsx
++++ b/apps/web/src/app/(dashboard)/data-quality/page.tsx
+@@ -10,7 +10,7 @@ export default function DataQualityPage() {
+             <div className="w-9 h-9 rounded-lg bg-[#10B981]/10 flex items-center justify-center"><CheckSquare className="w-4 h-4 text-[#10B981]" /></div>
+             <div><h2 className="text-[#F9FAFB] font-semibold text-sm">Data Quality Center</h2><p className="text-[#9CA3AF] text-xs">Puntuaciones de calidad de datos por entidad del ecosistema</p></div>
+           </div>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
+             <Play className="w-3.5 h-3.5" />Ejecutar análisis
+           </button>
+         </div>
+diff --git a/apps/web/src/app/(dashboard)/drive/page.tsx b/apps/web/src/app/(dashboard)/drive/page.tsx
+index c8e3aba..f1e3b6a 100644
+--- a/apps/web/src/app/(dashboard)/drive/page.tsx
++++ b/apps/web/src/app/(dashboard)/drive/page.tsx
+@@ -25,7 +25,7 @@ export default function DrivePage() {
+             <p className="text-[#9CA3AF] text-xs mb-4">{drive.description}</p>
+             <a
+               href={drive.href}
+-              className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors w-fit"
++              className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors w-fit"
+             >
+               <Plus className="w-3 h-3" />
+               Conectar {drive.label}
+diff --git a/apps/web/src/app/(dashboard)/email/page.tsx b/apps/web/src/app/(dashboard)/email/page.tsx
+index 8a0bf96..c246d95 100644
+--- a/apps/web/src/app/(dashboard)/email/page.tsx
++++ b/apps/web/src/app/(dashboard)/email/page.tsx
+@@ -30,7 +30,7 @@ export default function EmailPage() {
+               Conecta Gmail o Outlook para empezar a clasificar correos automáticamente con IA
+             </p>
+             <div className="flex gap-2">
+-              <a href="/google" className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
++              <a href="/google" className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors">
+                 <Link className="w-3 h-3" /> Conectar Gmail
+               </a>
+               <a href="/microsoft" className="flex items-center gap-1.5 bg-[#111827] border border-[#1F2937] text-[#E5E7EB] hover:border-[#374151] text-xs font-semibold px-3 py-1.5 rounded-lg transition-all">
+@@ -49,7 +49,7 @@ export default function EmailPage() {
+             onClick={() => setActiveTab(cat)}
+             className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+               activeTab === cat
+-                ? "bg-[#00B4D8]/10 text-[#00B4D8] border border-[#00B4D8]/30"
++                ? "bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/30"
+                 : "text-[#9CA3AF] hover:text-[#E5E7EB] hover:bg-[#111827]"
+             }`}
+           >
+diff --git a/apps/web/src/app/(dashboard)/extensions/page.tsx b/apps/web/src/app/(dashboard)/extensions/page.tsx
+index e5051eb..35e0121 100644
+--- a/apps/web/src/app/(dashboard)/extensions/page.tsx
++++ b/apps/web/src/app/(dashboard)/extensions/page.tsx
+@@ -35,8 +35,8 @@ export default function ExtensionsPage() {
+         {EXTENSIONS.map((ext) => (
+           <div key={ext.id} className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+             <div className="flex items-start justify-between mb-4">
+-              <div className="w-10 h-10 rounded-xl bg-[#00B4D8]/10 flex items-center justify-center">
+-                <Puzzle className="w-5 h-5 text-[#00B4D8]" />
++              <div className="w-10 h-10 rounded-xl bg-[#0066FF]/10 flex items-center justify-center">
++                <Puzzle className="w-5 h-5 text-[#0066FF]" />
+               </div>
+               {ext.installed ? (
+                 <span className="flex items-center gap-1 text-[#10B981] text-xs">
+@@ -53,7 +53,7 @@ export default function ExtensionsPage() {
+             <p className="text-[#6B7280] text-xs mb-4">{ext.description}</p>
+             <a
+               href={ext.downloadUrl}
+-              className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors w-fit"
++              className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors w-fit"
+             >
+               <Download className="w-3 h-3" />
+               Descargar Extensión
+diff --git a/apps/web/src/app/(dashboard)/github/page.tsx b/apps/web/src/app/(dashboard)/github/page.tsx
+index a4fc289..f8f4737 100644
+--- a/apps/web/src/app/(dashboard)/github/page.tsx
++++ b/apps/web/src/app/(dashboard)/github/page.tsx
+@@ -43,7 +43,7 @@ export default function GithubPage() {
+         ))}
+       </div>
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl overflow-hidden">
+-        <div className="px-5 py-3 border-b border-[#1F2937] flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5 text-[#00B4D8]" /><h3 className="text-[#F9FAFB] font-semibold text-sm">Pull Requests recientes</h3></div>
++        <div className="px-5 py-3 border-b border-[#1F2937] flex items-center gap-2"><GitPullRequest className="w-3.5 h-3.5 text-[#0066FF]" /><h3 className="text-[#F9FAFB] font-semibold text-sm">Pull Requests recientes</h3></div>
+         <div className="px-5 py-8 text-center text-[#6B7280] text-sm">Conecta GitHub App para ver PRs en tiempo real.</div>
+       </div>
+     </div>
+diff --git a/apps/web/src/app/(dashboard)/google/page.tsx b/apps/web/src/app/(dashboard)/google/page.tsx
+index 9905c43..5aab0b2 100644
+--- a/apps/web/src/app/(dashboard)/google/page.tsx
++++ b/apps/web/src/app/(dashboard)/google/page.tsx
+@@ -85,7 +85,7 @@ export default function GooglePage() {
+           {!loading && !status?.connected && (
+             <button
+               onClick={connectGoogle}
+-              className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
++              className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+             >
+               <ExternalLink className="w-3.5 h-3.5" />
+               Conectar Google Account
+@@ -105,7 +105,7 @@ export default function GooglePage() {
+                     type="checkbox"
+                     checked={granted ?? false}
+                     readOnly
+-                    className="w-3.5 h-3.5 accent-[#00B4D8]"
++                    className="w-3.5 h-3.5 accent-[#0066FF]"
+                   />
+                   <span className={`text-xs font-mono ${granted ? "text-[#10B981]" : "text-[#6B7280]"}`}>
+                     {scope}
+diff --git a/apps/web/src/app/(dashboard)/import-export/page.tsx b/apps/web/src/app/(dashboard)/import-export/page.tsx
+index 5d9a744..d90d2e0 100644
+--- a/apps/web/src/app/(dashboard)/import-export/page.tsx
++++ b/apps/web/src/app/(dashboard)/import-export/page.tsx
+@@ -13,7 +13,7 @@ export default function ImportExportPage() {
+     <div className="space-y-6">
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+         <div className="flex items-center gap-3 mb-1">
+-          <div className="w-9 h-9 rounded-lg bg-[#00B4D8]/10 flex items-center justify-center"><Database className="w-4 h-4 text-[#00B4D8]" /></div>
++          <div className="w-9 h-9 rounded-lg bg-[#0066FF]/10 flex items-center justify-center"><Database className="w-4 h-4 text-[#0066FF]" /></div>
+           <div><h2 className="text-[#F9FAFB] font-semibold text-sm">Database Import/Export Center</h2><p className="text-[#9CA3AF] text-xs">Importa, exporta y migra datos del ecosistema de forma controlada</p></div>
+         </div>
+         <div className="mt-3 bg-[#0066FF]/10 border border-[#0066FF]/30 rounded-lg px-3 py-2 flex items-center gap-2">
+@@ -23,7 +23,7 @@ export default function ImportExportPage() {
+       </div>
+       <div className="flex gap-2">
+         {(["import","export"] as const).map((t) => (
+-          <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors ${tab===t?"bg-[#00B4D8] text-white":"bg-[#0E1525] border border-[#1F2937] text-[#9CA3AF] hover:text-[#E5E7EB]"}`}>
++          <button key={t} onClick={() => setTab(t)} className={`px-4 py-2 rounded-lg text-xs font-medium transition-colors ${tab===t?"bg-[#0066FF] text-white":"bg-[#0E1525] border border-[#1F2937] text-[#9CA3AF] hover:text-[#E5E7EB]"}`}>
+             {t==="import"?"Importar Datos":"Exportar Datos"}
+           </button>
+         ))}
+@@ -34,13 +34,13 @@ export default function ImportExportPage() {
+           <div className="grid grid-cols-2 gap-4">
+             <div>
+               <label className="block text-[#9CA3AF] text-xs mb-1.5">Entidad destino</label>
+-              <select value={entity} onChange={e=>setEntity(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#00B4D8]">
++              <select value={entity} onChange={e=>setEntity(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0066FF]">
+                 {ENTITIES.map(e=><option key={e}>{e}</option>)}
+               </select>
+             </div>
+             <div>
+               <label className="block text-[#9CA3AF] text-xs mb-1.5">Formato</label>
+-              <select value={format} onChange={e=>setFormat(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#00B4D8]">
++              <select value={format} onChange={e=>setFormat(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0066FF]">
+                 {FORMATS.map(f=><option key={f}>{f}</option>)}
+               </select>
+             </div>
+@@ -50,7 +50,7 @@ export default function ImportExportPage() {
+             <p className="text-[#9CA3AF] text-sm">Arrastra tu archivo aquí</p>
+             <p className="text-[#6B7280] text-xs mt-1">El agente HD Data Import analizará columnas y creará vista previa antes de importar.</p>
+           </div>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white px-4 py-2 rounded-lg text-xs font-medium transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white px-4 py-2 rounded-lg text-xs font-medium transition-colors">
+             <Upload className="w-3.5 h-3.5" />Analizar archivo
+           </button>
+         </div>
+@@ -60,24 +60,24 @@ export default function ImportExportPage() {
+           <div className="grid grid-cols-3 gap-4">
+             <div>
+               <label className="block text-[#9CA3AF] text-xs mb-1.5">Entidad</label>
+-              <select value={entity} onChange={e=>setEntity(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#00B4D8]">
++              <select value={entity} onChange={e=>setEntity(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0066FF]">
+                 {ENTITIES.map(e=><option key={e}>{e}</option>)}
+               </select>
+             </div>
+             <div>
+               <label className="block text-[#9CA3AF] text-xs mb-1.5">Formato</label>
+-              <select value={format} onChange={e=>setFormat(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#00B4D8]">
++              <select value={format} onChange={e=>setFormat(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0066FF]">
+                 {FORMATS.map(f=><option key={f}>{f}</option>)}
+               </select>
+             </div>
+             <div>
+               <label className="block text-[#9CA3AF] text-xs mb-1.5">Destino</label>
+-              <select value={dest} onChange={e=>setDest(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#00B4D8]">
++              <select value={dest} onChange={e=>setDest(e.target.value)} className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#0066FF]">
+                 {DESTINATIONS.map(d=><option key={d}>{d}</option>)}
+               </select>
+             </div>
+           </div>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white px-4 py-2 rounded-lg text-xs font-medium transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white px-4 py-2 rounded-lg text-xs font-medium transition-colors">
+             <Download className="w-3.5 h-3.5" />Crear exportación
+           </button>
+         </div>
+diff --git a/apps/web/src/app/(dashboard)/kpis/page.tsx b/apps/web/src/app/(dashboard)/kpis/page.tsx
+index 4eca14f..572cb9c 100644
+--- a/apps/web/src/app/(dashboard)/kpis/page.tsx
++++ b/apps/web/src/app/(dashboard)/kpis/page.tsx
+@@ -16,7 +16,7 @@ interface KpiItem {
+ 
+ const PLATFORM_COLORS: Record<string, string> = {
+   "HD-CRM": "#0066FF", "HD-RH": "#7C3AED", "HD-BRAIN": "#10B981",
+-  "HD-OPERATIONS": "#F59E0B", "HD-ADMIN": "#EF4444", "HD-CENTRAL": "#00B4D8",
++  "HD-OPERATIONS": "#F59E0B", "HD-ADMIN": "#EF4444", "HD-CENTRAL": "#0066FF",
+ };
+ 
+ export default function KpisPage() {
+@@ -51,7 +51,7 @@ export default function KpisPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Agregar KPI
+           </button>
+diff --git a/apps/web/src/app/(dashboard)/layout.tsx b/apps/web/src/app/(dashboard)/layout.tsx
+index fcb7a61..fbb4820 100644
+--- a/apps/web/src/app/(dashboard)/layout.tsx
++++ b/apps/web/src/app/(dashboard)/layout.tsx
+@@ -56,7 +56,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
+   if (!ready) {
+     return (
+       <div className="min-h-screen bg-[#0A0F1C] flex items-center justify-center">
+-        <div className="text-[#00B4D8] text-sm">Cargando...</div>
++        <div className="text-[#0066FF] text-sm">Cargando...</div>
+       </div>
+     );
+   }
+diff --git a/apps/web/src/app/(dashboard)/logs/page.tsx b/apps/web/src/app/(dashboard)/logs/page.tsx
+index 99664cb..b25689e 100644
+--- a/apps/web/src/app/(dashboard)/logs/page.tsx
++++ b/apps/web/src/app/(dashboard)/logs/page.tsx
+@@ -17,7 +17,7 @@ export default function LogsPage() {
+       <div className="flex flex-wrap gap-2">
+         <div className="flex gap-1">
+           {LEVELS.map(l=>{
+-            const colors: Record<string,string> = {error:"text-[#EF4444]",warn:"text-[#F59E0B]",info:"text-[#00B4D8]",debug:"text-[#9CA3AF]",all:"text-[#E5E7EB]"};
++            const colors: Record<string,string> = {error:"text-[#EF4444]",warn:"text-[#F59E0B]",info:"text-[#0066FF]",debug:"text-[#9CA3AF]",all:"text-[#E5E7EB]"};
+             return <button key={l} onClick={()=>setLevel(l)} className={`px-3 py-1 rounded-full text-xs transition-colors ${level===l?"bg-[#1F2937]":"hover:bg-[#0E1525]"} ${colors[l]}`}>{l}</button>;
+           })}
+         </div>
+diff --git a/apps/web/src/app/(dashboard)/memory/page.tsx b/apps/web/src/app/(dashboard)/memory/page.tsx
+index 677e015..30753a5 100644
+--- a/apps/web/src/app/(dashboard)/memory/page.tsx
++++ b/apps/web/src/app/(dashboard)/memory/page.tsx
+@@ -76,7 +76,7 @@ export default function MemoryPage() {
+             onClick={() => setFilter(type)}
+             className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+               filter === type
+-                ? "bg-[#00B4D8]/10 text-[#00B4D8] border border-[#00B4D8]/30"
++                ? "bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/30"
+                 : "text-[#9CA3AF] hover:text-[#E5E7EB] hover:bg-[#111827]"
+             }`}
+           >
+diff --git a/apps/web/src/app/(dashboard)/microsoft/page.tsx b/apps/web/src/app/(dashboard)/microsoft/page.tsx
+index 59b3081..a8fe8fd 100644
+--- a/apps/web/src/app/(dashboard)/microsoft/page.tsx
++++ b/apps/web/src/app/(dashboard)/microsoft/page.tsx
+@@ -82,7 +82,7 @@ export default function MicrosoftPage() {
+           {!loading && !status?.connected && (
+             <button
+               onClick={() => { window.location.href = "/api/integrations/microsoft/oauth"; }}
+-              className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
++              className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+             >
+               <ExternalLink className="w-3.5 h-3.5" />
+               Conectar Microsoft Account
+@@ -101,7 +101,7 @@ export default function MicrosoftPage() {
+                     type="checkbox"
+                     checked={granted ?? false}
+                     readOnly
+-                    className="w-3.5 h-3.5 accent-[#00B4D8]"
++                    className="w-3.5 h-3.5 accent-[#0066FF]"
+                   />
+                   <span className={`text-xs font-mono ${granted ? "text-[#10B981]" : "text-[#6B7280]"}`}>
+                     {scope}
+diff --git a/apps/web/src/app/(dashboard)/notifications/page.tsx b/apps/web/src/app/(dashboard)/notifications/page.tsx
+index 7122131..3bfec91 100644
+--- a/apps/web/src/app/(dashboard)/notifications/page.tsx
++++ b/apps/web/src/app/(dashboard)/notifications/page.tsx
+@@ -17,7 +17,7 @@ export default function NotificationsPage() {
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl overflow-hidden">
+         <div className="px-5 py-3 border-b border-[#1F2937] flex gap-3">
+           {["Todas","No leídas","Sistema","Agentes","Importaciones"].map(tab=>(
+-            <button key={tab} className={`text-xs ${tab==="Todas"?"text-[#00B4D8]":"text-[#6B7280] hover:text-[#9CA3AF]"} transition-colors`}>{tab}</button>
++            <button key={tab} className={`text-xs ${tab==="Todas"?"text-[#0066FF]":"text-[#6B7280] hover:text-[#9CA3AF]"} transition-colors`}>{tab}</button>
+           ))}
+         </div>
+         <div className="px-5 py-8 text-center">
+diff --git a/apps/web/src/app/(dashboard)/payroll/page.tsx b/apps/web/src/app/(dashboard)/payroll/page.tsx
+index c27c802..34de1db 100644
+--- a/apps/web/src/app/(dashboard)/payroll/page.tsx
++++ b/apps/web/src/app/(dashboard)/payroll/page.tsx
+@@ -21,7 +21,7 @@ export default function PayrollPage() {
+       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+         {[
+           { label: "Empleados activos", value: "—", color: "#10B981" },
+-          { label: "Nómina del mes", value: "—", color: "#00B4D8" },
++          { label: "Nómina del mes", value: "—", color: "#0066FF" },
+           { label: "Pendientes de pago", value: "—", color: "#F59E0B" },
+         ].map((card) => (
+           <div key={card.label} className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-4">
+@@ -34,7 +34,7 @@ export default function PayrollPage() {
+       <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5">
+         <div className="flex items-center justify-between mb-4">
+           <h3 className="text-[#F9FAFB] font-semibold text-sm">Importar Nómina</h3>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">
+             <Upload className="w-3.5 h-3.5" />Importar Excel
+           </button>
+         </div>
+diff --git a/apps/web/src/app/(dashboard)/roles/page.tsx b/apps/web/src/app/(dashboard)/roles/page.tsx
+index 0d7e45a..3bed927 100644
+--- a/apps/web/src/app/(dashboard)/roles/page.tsx
++++ b/apps/web/src/app/(dashboard)/roles/page.tsx
+@@ -45,7 +45,7 @@ export default function RolesPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Crear Rol
+           </button>
+@@ -107,7 +107,7 @@ export default function RolesPage() {
+                     </td>
+                     <td className="px-4 py-3 text-[#F9FAFB] text-xs font-semibold">{role.name}</td>
+                     <td className="px-4 py-3 text-[#9CA3AF] text-xs">{role.description}</td>
+-                    <td className="px-4 py-3 text-[#00B4D8] text-xs font-medium">{role.permissions?.length ?? 0}</td>
++                    <td className="px-4 py-3 text-[#0066FF] text-xs font-medium">{role.permissions?.length ?? 0}</td>
+                     <td className="px-4 py-3 text-[#9CA3AF] text-xs">{role.userCount ?? 0}</td>
+                   </tr>
+                   {expanded === role.id && (
+@@ -116,7 +116,7 @@ export default function RolesPage() {
+                         <p className="text-[#6B7280] text-xs mb-2">Permisos asignados:</p>
+                         <div className="flex flex-wrap gap-1.5">
+                           {role.permissions?.length > 0 ? role.permissions.map((perm) => (
+-                            <span key={perm} className="bg-[#00B4D8]/10 text-[#00B4D8] text-xs px-2 py-0.5 rounded-full border border-[#00B4D8]/20">
++                            <span key={perm} className="bg-[#0066FF]/10 text-[#0066FF] text-xs px-2 py-0.5 rounded-full border border-[#0066FF]/20">
+                               {perm}
+                             </span>
+                           )) : (
+diff --git a/apps/web/src/app/(dashboard)/settings/page.tsx b/apps/web/src/app/(dashboard)/settings/page.tsx
+index 8679867..d769ba9 100644
+--- a/apps/web/src/app/(dashboard)/settings/page.tsx
++++ b/apps/web/src/app/(dashboard)/settings/page.tsx
+@@ -11,7 +11,7 @@ export default function SettingsPage() {
+       </div>
+       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+         <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5 space-y-4">
+-          <div className="flex items-center gap-2 mb-3"><Globe className="w-4 h-4 text-[#00B4D8]" /><h3 className="text-[#F9FAFB] font-semibold text-sm">Dominios</h3></div>
++          <div className="flex items-center gap-2 mb-3"><Globe className="w-4 h-4 text-[#0066FF]" /><h3 className="text-[#F9FAFB] font-semibold text-sm">Dominios</h3></div>
+           {[
+             { label:"Central Command Center", value:"central.heavenlydreams.com.mx", note:"Esta app — dominio exclusivo" },
+             { label:"Admin Básico", value:"admin.heavenlydreams.com.mx", note:"App básica existente — separada" },
+diff --git a/apps/web/src/app/(dashboard)/skills/page.tsx b/apps/web/src/app/(dashboard)/skills/page.tsx
+index 714227d..a614001 100644
+--- a/apps/web/src/app/(dashboard)/skills/page.tsx
++++ b/apps/web/src/app/(dashboard)/skills/page.tsx
+@@ -45,7 +45,7 @@ export default function SkillsPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Crear Skill
+           </button>
+@@ -86,7 +86,7 @@ export default function SkillsPage() {
+                 <tr key={skill.id} className="border-b border-[#1F2937] last:border-0 hover:bg-[#111827] transition-colors">
+                   <td className="px-4 py-3">
+                     <div className="flex items-center gap-2">
+-                      <Code2 className="w-3.5 h-3.5 text-[#00B4D8]" />
++                      <Code2 className="w-3.5 h-3.5 text-[#0066FF]" />
+                       <div>
+                         <p className="text-[#F9FAFB] text-xs font-medium">{skill.name}</p>
+                         <p className="text-[#6B7280] text-xs">{skill.description}</p>
+diff --git a/apps/web/src/app/(dashboard)/users/page.tsx b/apps/web/src/app/(dashboard)/users/page.tsx
+index ddc46c8..6120fba 100644
+--- a/apps/web/src/app/(dashboard)/users/page.tsx
++++ b/apps/web/src/app/(dashboard)/users/page.tsx
+@@ -52,7 +52,7 @@ export default function UsersPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Crear Usuario
+           </button>
+@@ -68,7 +68,7 @@ export default function UsersPage() {
+               placeholder="Buscar usuario..."
+               value={search}
+               onChange={(e) => setSearch(e.target.value)}
+-              className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#00B4D8] transition-colors"
++              className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-[#0066FF] transition-colors"
+             />
+           </div>
+           <span className="text-[#6B7280] text-xs">{filtered.length} usuarios</span>
+diff --git a/apps/web/src/app/(dashboard)/ux-ui/page.tsx b/apps/web/src/app/(dashboard)/ux-ui/page.tsx
+index c761752..94d3171 100644
+--- a/apps/web/src/app/(dashboard)/ux-ui/page.tsx
++++ b/apps/web/src/app/(dashboard)/ux-ui/page.tsx
+@@ -2,7 +2,7 @@
+ import { Palette } from "lucide-react";
+ const COLORS = [
+   {name:"Background",hex:"#0A0F1C"},{name:"Surface",hex:"#0E1525"},{name:"Surface-2",hex:"#111827"},
+-  {name:"Border",hex:"#1F2937"},{name:"Primary",hex:"#0066FF"},{name:"Cyan",hex:"#00B4D8"},
++  {name:"Border",hex:"#1F2937"},{name:"Primary",hex:"#0066FF"},{name:"Cyan",hex:"#0066FF"},
+   {name:"Success",hex:"#10B981"},{name:"Warning",hex:"#F59E0B"},{name:"Error",hex:"#EF4444"},
+   {name:"Text-1",hex:"#F9FAFB"},{name:"Text-2",hex:"#E5E7EB"},{name:"Text-3",hex:"#9CA3AF"},
+ ];
+@@ -30,13 +30,13 @@ export default function UxUiPage() {
+         <h3 className="text-[#F9FAFB] font-semibold text-sm mb-3">Componentes</h3>
+         <div className="bg-[#0E1525] border border-[#1F2937] rounded-xl p-5 space-y-4">
+           <div className="flex flex-wrap gap-2">
+-            <button className="bg-[#00B4D8] hover:bg-[#0E7490] text-white px-4 py-2 rounded-lg text-xs font-medium">Primary</button>
++            <button className="bg-[#0066FF] hover:bg-[#0052CC] text-white px-4 py-2 rounded-lg text-xs font-medium">Primary</button>
+             <button className="bg-[#0066FF] hover:bg-[#0052CC] text-white px-4 py-2 rounded-lg text-xs font-medium">Blue</button>
+             <button className="bg-[#0E1525] border border-[#1F2937] text-[#E5E7EB] hover:border-[#374151] px-4 py-2 rounded-lg text-xs">Secondary</button>
+             <button className="bg-[#EF4444]/10 border border-[#EF4444]/30 text-[#EF4444] px-4 py-2 rounded-lg text-xs">Danger</button>
+           </div>
+           <div className="flex flex-wrap gap-2">
+-            {[["success","#10B981"],["warning","#F59E0B"],["error","#EF4444"],["info","#00B4D8"],["neutral","#9CA3AF"]].map(([l,c])=>(
++            {[["success","#10B981"],["warning","#F59E0B"],["error","#EF4444"],["info","#0066FF"],["neutral","#9CA3AF"]].map(([l,c])=>(
+               <span key={l} className="px-2.5 py-0.5 rounded-full text-xs font-medium" style={{background:`${c}20`,color:c}}>{l}</span>
+             ))}
+           </div>
+@@ -53,7 +53,7 @@ export default function UxUiPage() {
+           <p className="text-[#F9FAFB] text-2xl font-bold" style={{fontFamily:"Poppins"}}>Poppins — Headings</p>
+           <p className="text-[#E5E7EB] text-sm">Inter — UI Body Text</p>
+           <p className="text-[#9CA3AF] text-xs">Inter Light — Captions and metadata</p>
+-          <code className="text-[#00B4D8] text-xs font-mono bg-[#111827] px-3 py-1 rounded block">Monospace — Code and tokens</code>
++          <code className="text-[#0066FF] text-xs font-mono bg-[#111827] px-3 py-1 rounded block">Monospace — Code and tokens</code>
+         </div>
+       </div>
+     </div>
+diff --git a/apps/web/src/app/(dashboard)/vault/page.tsx b/apps/web/src/app/(dashboard)/vault/page.tsx
+index 1fbc83c..9b99926 100644
+--- a/apps/web/src/app/(dashboard)/vault/page.tsx
++++ b/apps/web/src/app/(dashboard)/vault/page.tsx
+@@ -66,7 +66,7 @@ export default function VaultPage() {
+           >
+             <RefreshCw className="w-3.5 h-3.5" />
+           </button>
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+             <Plus className="w-3.5 h-3.5" />
+             Agregar Secreto
+           </button>
+diff --git a/apps/web/src/app/(dashboard)/whatsapp/page.tsx b/apps/web/src/app/(dashboard)/whatsapp/page.tsx
+index e733c3c..8de09c4 100644
+--- a/apps/web/src/app/(dashboard)/whatsapp/page.tsx
++++ b/apps/web/src/app/(dashboard)/whatsapp/page.tsx
+@@ -50,7 +50,7 @@ export default function WhatsAppPage() {
+             onClick={() => setActiveTab(p.id)}
+             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all ${
+               activeTab === p.id
+-                ? "bg-[#00B4D8]/10 text-[#00B4D8] border border-[#00B4D8]/30"
++                ? "bg-[#0066FF]/10 text-[#0066FF] border border-[#0066FF]/30"
+                 : "text-[#9CA3AF] hover:text-[#E5E7EB]"
+             }`}
+           >
+@@ -88,14 +88,14 @@ export default function WhatsAppPage() {
+                     [activeTab]: { ...prev[activeTab], [field.key]: e.target.value },
+                   }))
+                 }
+-                className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#00B4D8] transition-colors"
++                className="w-full bg-[#111827] border border-[#1F2937] text-[#F9FAFB] placeholder-[#6B7280] rounded-lg px-3 py-2.5 text-xs focus:outline-none focus:border-[#0066FF] transition-colors"
+               />
+             </div>
+           ))}
+         </div>
+ 
+         <div className="flex items-center gap-2 mt-6">
+-          <button className="flex items-center gap-1.5 bg-[#00B4D8] hover:bg-[#0E7490] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">
++          <button className="flex items-center gap-1.5 bg-[#0066FF] hover:bg-[#0052CC] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors">
+             <Settings className="w-3.5 h-3.5" />
+             Guardar Configuración
+           </button>
+diff --git a/apps/web/src/app/globals.css b/apps/web/src/app/globals.css
+index d08d898..3489681 100644
+--- a/apps/web/src/app/globals.css
++++ b/apps/web/src/app/globals.css
+@@ -7,8 +7,8 @@
+   --color-border: #1F2937;
+   --color-border2: #374151;
+   --color-primary: #0066FF;
+-  --color-cyan: #00B4D8;
+-  --color-cyan-dim: #0E7490;
++  --color-secondary: #00A3FF;
++  --color-accent: #38BDF8;
+   --color-text-1: #F9FAFB;
+   --color-text-2: #E5E7EB;
+   --color-text-3: #9CA3AF;
+diff --git a/apps/web/src/components/Header.tsx b/apps/web/src/components/Header.tsx
+index 38cceae..dc06487 100644
+--- a/apps/web/src/components/Header.tsx
++++ b/apps/web/src/components/Header.tsx
+@@ -18,12 +18,12 @@ export function Header({ title }: { title: string }) {
+         {title}
+       </h1>
+       <div className="flex items-center gap-3">
+-        <button className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#00B4D8] hover:bg-[#111827] transition-colors">
++        <button className="p-1.5 rounded-lg text-[#9CA3AF] hover:text-[#0066FF] hover:bg-[#111827] transition-colors">
+           <Bell className="w-4 h-4" />
+         </button>
+         <div className="flex items-center gap-2 pl-3 border-l border-[#1F2937]">
+-          <div className="w-7 h-7 rounded-full bg-[#00B4D8]/20 flex items-center justify-center">
+-            <User className="w-3.5 h-3.5 text-[#00B4D8]" />
++          <div className="w-7 h-7 rounded-full bg-[#0066FF]/20 flex items-center justify-center">
++            <User className="w-3.5 h-3.5 text-[#0066FF]" />
+           </div>
+           <span className="text-[#9CA3AF] text-xs">{user?.name ?? user?.email ?? "Usuario"}</span>
+           <button onClick={handleLogout} className="p-1 text-[#9CA3AF] hover:text-[#EF4444] transition-colors ml-1">
+diff --git a/apps/web/src/components/Sidebar.tsx b/apps/web/src/components/Sidebar.tsx
+index 1072b5c..38ce94a 100644
+--- a/apps/web/src/components/Sidebar.tsx
++++ b/apps/web/src/components/Sidebar.tsx
+@@ -118,7 +118,7 @@ export function Sidebar() {
+       {/* Logo */}
+       <div className="px-4 py-4 border-b border-[#1F2937] flex-shrink-0">
+         <div className="flex items-center gap-2.5">
+-          <div className="w-7 h-7 rounded-lg bg-[#00B4D8] flex items-center justify-center flex-shrink-0">
++          <div className="w-7 h-7 rounded-lg bg-[#0066FF] flex items-center justify-center flex-shrink-0">
+             <Zap className="w-3.5 h-3.5 text-white" />
+           </div>
+           <div>
+@@ -142,11 +142,11 @@ export function Sidebar() {
+                       href={item.href}
+                       className={`flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-xs transition-all ${
+                         isActive
+-                          ? "bg-[#00B4D8]/10 text-[#00B4D8] font-medium"
++                          ? "bg-[#0066FF]/10 text-[#0066FF] font-medium"
+                           : "text-[#9CA3AF] hover:text-[#E5E7EB] hover:bg-[#111827]"
+                       }`}
+                     >
+-                      <item.icon className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? "text-[#00B4D8]" : ""}`} />
++                      <item.icon className={`w-3.5 h-3.5 flex-shrink-0 ${isActive ? "text-[#0066FF]" : ""}`} />
+                       {item.label}
+                     </Link>
+                   </li>
+diff --git a/apps/web/src/components/StatusBadge.tsx b/apps/web/src/components/StatusBadge.tsx
+index 27d8996..97407ee 100644
+--- a/apps/web/src/components/StatusBadge.tsx
++++ b/apps/web/src/components/StatusBadge.tsx
+@@ -4,7 +4,7 @@ const styles: Record<BadgeVariant, string> = {
+   success: "bg-[#10B981]/20 text-[#10B981]",
+   warning: "bg-[#F59E0B]/20 text-[#F59E0B]",
+   error: "bg-[#EF4444]/20 text-[#EF4444]",
+-  info: "bg-[#00B4D8]/20 text-[#00B4D8]",
++  info: "bg-[#0066FF]/20 text-[#0066FF]",
+   neutral: "bg-[#374151] text-[#9CA3AF]",
+ };
+ 
+-- 
+2.43.0
+
+
+From f130442ad2024352715d0d840146ed98633d6722 Mon Sep 17 00:00:00 2001
+From: HD Central <edgarlovera20@gmail.com>
+Date: Sun, 14 Jun 2026 17:49:08 +0000
+Subject: [PATCH 2/2] feat(deploy): add SSH deploy workflow and nginx config
+ for central
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Adds GitHub Actions deploy pipeline (appleboy/ssh-action) that triggers
+on push to main, builds and restarts both PM2 processes:
+  - hd-central-api (Fastify, port 3006)
+  - hd-central-web (Next.js, port 4001)
+
+Also adds nginx reverse proxy config for central.heavenlydreams.com.mx
+routing / → 4001 and /api → 3006 with SSL termination placeholder.
+
+https://claude.ai/code/session_01C3usU3RSViKGSEVpvKhqpQ
+---
+ .github/workflows/deploy.yml             | 37 ++++++++++++++++++++++++
+ nginx/central.heavenlydreams.com.mx.conf | 36 +++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 .github/workflows/deploy.yml
+ create mode 100644 nginx/central.heavenlydreams.com.mx.conf
+
+diff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml
+new file mode 100644
+index 0000000..2cd3a26
+--- /dev/null
++++ b/.github/workflows/deploy.yml
+@@ -0,0 +1,37 @@
++name: Deploy to Production
++
++on:
++  push:
++    branches: [main]
++
++jobs:
++  deploy:
++    runs-on: ubuntu-latest
++    steps:
++      - name: Deploy via SSH
++        uses: appleboy/ssh-action@v1.0.3
++        with:
++          host: ${{ secrets.SERVER_HOST }}
++          username: ${{ secrets.SERVER_USER }}
++          key: ${{ secrets.SERVER_SSH_KEY }}
++          script: |
++            set -e
++            if [ ! -d ~/heavenly-central ]; then
++              git clone https://github.com/edgarlovera20-hash/heavenly-central-command-center.git ~/heavenly-central
++            fi
++            cd ~/heavenly-central
++            git pull origin main
++            npm ci
++            npm run build
++            if ! diff -q nginx/central.heavenlydreams.com.mx.conf /etc/nginx/sites-available/central.heavenlydreams.com.mx.conf > /dev/null 2>&1; then
++              sudo cp nginx/central.heavenlydreams.com.mx.conf /etc/nginx/sites-available/central.heavenlydreams.com.mx.conf
++              sudo ln -sf /etc/nginx/sites-available/central.heavenlydreams.com.mx.conf /etc/nginx/sites-enabled/central.heavenlydreams.com.mx.conf
++              sudo nginx -t && sudo nginx -s reload
++            fi
++            pm2 describe hd-central-api > /dev/null 2>&1 \
++              && pm2 restart hd-central-api \
++              || PORT=3006 pm2 start apps/api/dist/main.js --name hd-central-api
++            pm2 describe hd-central-web > /dev/null 2>&1 \
++              && pm2 restart hd-central-web \
++              || pm2 start "npx next start -p 4001" --name hd-central-web --cwd apps/web
++            pm2 save
+diff --git a/nginx/central.heavenlydreams.com.mx.conf b/nginx/central.heavenlydreams.com.mx.conf
+new file mode 100644
+index 0000000..0fb0b0a
+--- /dev/null
++++ b/nginx/central.heavenlydreams.com.mx.conf
+@@ -0,0 +1,36 @@
++server {
++    listen 80;
++    server_name central.heavenlydreams.com.mx;
++    return 301 https://$host$request_uri;
++}
++
++server {
++    listen 443 ssl;
++    server_name central.heavenlydreams.com.mx;
++
++    ssl_certificate     /etc/letsencrypt/live/central.heavenlydreams.com.mx/fullchain.pem;
++    ssl_certificate_key /etc/letsencrypt/live/central.heavenlydreams.com.mx/privkey.pem;
++    include /etc/letsencrypt/options-ssl-nginx.conf;
++    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
++
++    location / {
++        proxy_pass http://127.0.0.1:4001;
++        proxy_http_version 1.1;
++        proxy_set_header Upgrade $http_upgrade;
++        proxy_set_header Connection 'upgrade';
++        proxy_set_header Host $host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++        proxy_cache_bypass $http_upgrade;
++    }
++
++    location /api {
++        proxy_pass http://127.0.0.1:3006;
++        proxy_http_version 1.1;
++        proxy_set_header Host $host;
++        proxy_set_header X-Real-IP $remote_addr;
++        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++        proxy_set_header X-Forwarded-Proto $scheme;
++    }
++}
+-- 
+2.43.0
+
