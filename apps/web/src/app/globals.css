@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0A0F1C;
+  --color-surface: #0E1525;
+  --color-surface2: #111827;
+  --color-border: #1F2937;
+  --color-border2: #374151;
+  --color-primary: #0066FF;
+  --color-secondary: #00A3FF;
+  --color-accent: #38BDF8;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-purple: #7C3AED;
+  --color-text-1: #F9FAFB;
+  --color-text-2: #E5E7EB;
+  --color-text-3: #9CA3AF;
+  --color-text-4: #6B7280;
+  --color-text-5: #4B5563;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: #0A0F1C;
+  color: #F9FAFB;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0E1525; }
+::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+/* Heavenly Dreams Aether OS layer */
+:root {
+  --hd-aether-bg: #020617;
+  --hd-aether-surface: rgba(15, 23, 42, 0.76);
+  --hd-aether-border: rgba(147, 197, 253, 0.18);
+  --hd-aether-border-strong: rgba(96, 165, 250, 0.38);
+  --hd-aether-blue: #60a5fa;
+  --hd-aether-glow: #93c5fd;
+  --hd-aether-premium: #d4af37;
+  --hd-aether-muted: #94a3b8;
+  --hd-aether-shadow: 0 22px 70px rgba(2, 6, 23, 0.5);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(96, 165, 250, 0.18), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.09), transparent 26%),
+    radial-gradient(circle at 70% 88%, rgba(34, 197, 94, 0.08), transparent 30%),
+    linear-gradient(145deg, #020617 0%, #0f172a 48%, #111827 100%) !important;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    linear-gradient(rgba(147, 197, 253, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 197, 253, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.16), transparent 42%);
+  background-size: 68px 68px, 68px 68px, 100% 100%;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 13%, black 82%, transparent 100%);
+  opacity: 0.9;
+}
+
+body::after {
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(147, 197, 253, 0.08) 18%, transparent 34%),
+    linear-gradient(65deg, transparent 8%, rgba(37, 99, 235, 0.07) 24%, transparent 42%),
+    repeating-linear-gradient(90deg, transparent 0 82px, rgba(147, 197, 253, 0.05) 84px, transparent 88px);
+  animation: hd-aether-flow 18s linear infinite;
+  opacity: 0.62;
+}
+
+aside,
+header {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.88)),
+    radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.16), transparent 36%) !important;
+  border-color: var(--hd-aether-border) !important;
+  box-shadow: inset -1px 0 0 rgba(147, 197, 253, 0.08), 20px 0 70px rgba(2, 6, 23, 0.34);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
+main,
+.bg-\[\#0A0F1C\] {
+  background: transparent !important;
+}
+
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+[class*="border-[#1F2937]"] {
+  border-color: var(--hd-aether-border) !important;
+}
+
+[class*="bg-[#111827]"],
+[class*="bg-[#161F33]"],
+[class*="bg-[#0A0F1C]"] {
+  background:
+    linear-gradient(145deg, rgba(17, 24, 39, 0.86), rgba(15, 23, 42, 0.62)),
+    radial-gradient(circle at 12% 0%, rgba(96, 165, 250, 0.12), transparent 42%) !important;
+}
+
+a,
+button {
+  border-radius: 8px !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease, color 180ms ease !important;
+}
+
+a:hover,
+button:hover {
+  border-color: var(--hd-aether-border-strong) !important;
+  box-shadow: 0 0 22px rgba(96, 165, 250, 0.24), 0 12px 34px rgba(2, 6, 23, 0.36) !important;
+  transform: translateY(-1px);
+}
+
+@keyframes hd-aether-flow {
+  from {
+    transform: translate3d(-4%, -2%, 0);
+  }
+  to {
+    transform: translate3d(4%, 2%, 0);
+  }
+}
